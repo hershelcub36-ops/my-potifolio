@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Geoffrey's World</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #080d1c;
+            color: white;
+        }
+
+        /* NAVIGATION */
+
+        header {
+            background-color: #101a35;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h2 {
+            color: #00e5ff;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #00e5ff;
+        }
+
+        /* HOME */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #101a35, #172c55, #080d1c);
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #00e5ff;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #cbd5e1;
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        .hero button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            background-color: #00e5ff;
+            color: #080d1c;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background-color: white;
+            transform: scale(1.08);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section {
+            padding: 80px 10%;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 35px;
+            margin-bottom: 25px;
+            color: #00e5ff;
+        }
+
+        .description {
+            max-width: 750px;
+            margin: auto;
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        /* ABOUT ME */
+
+        .about {
+            background-color: #101a35;
+        }
+
+        /* INTERESTS */
+
+        .interests {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .interest-card {
+            background-color: #172c55;
+            padding: 30px 15px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-10px);
+            background-color: #203c70;
+        }
+
+        .interest-card h3 {
+            color: #00e5ff;
+            margin-bottom: 12px;
+        }
+
+        .interest-card p {
+            color: #cbd5e1;
+        }
+
+        /* SKILLS */
+
+        .skills {
+            background-color: #101a35;
+        }
+
+        .skill {
+            max-width: 600px;
+            margin: 25px auto;
+            text-align: left;
+        }
+
+        .skill p {
+            margin-bottom: 10px;
+        }
+
+        .bar {
+            background-color: #26334d;
+            height: 14px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: #00e5ff;
+            border-radius: 20px;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .gallery figure {
+            background-color: #172c55;
+            padding: 12px;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .gallery figure:hover {
+            transform: scale(1.04);
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .gallery figcaption {
+            padding: 15px;
+            color: #00e5ff;
+            font-weight: bold;
+        }
+
+        /* CONTACT */
+
+        .contact {
+            background-color: #101a35;
+        }
+
+        .contact a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 30px;
+            background-color: #a6ff00;
+            color: #da7313;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background-color: #e41ad3;
+            text-align: center;
+            padding: 25px;
+            color: #dd0e0e;
+        }
+
+        footer span {
+            color: #16e20f;
+        }
+
+        /* MOBILE RESPONSIVENESS */
+
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 5px;
+                font-size: 13px;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header>
+
+        <h2>GEOFFREY.</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#interests">Interests</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HOME SECTION -->
+
+    <div class="hero" id="home">
+
+        <h1>Hello, I'm <span>Geoffrey!</span></h1>
+
+        <p>
+            Welcome to my world! I am a young learner,
+            a creative thinker and a future innovator.
+            I believe that every great achievement
+            begins with a dream and the courage to try.
+        </p>
+
+        <button onclick="document.getElementById('about').scrollIntoView()">
+            Discover My World
+        </button>
+
+    </div>
+
+
+    <!-- ABOUT ME -->
+
+    <section class="about" id="about">
+
+        <h2 class="section-title">Who Am I?</h2>
+
+        <p class="description">
+            My name is Geoffrey. I am curious about the world
+            and excited about learning new things.
+
+            I enjoy discovering how things work,
+            developing new skills and challenging myself.
+
+            I believe that success is not just about talent.
+            It is also about character, discipline,
+            determination and a positive attitude.
+
+            My journey is only beginning!
+        </p>
+
+    </section>
+
+
+    <!-- INTERESTS -->
+
+    <section id="interests">
+
+        <h2 class="section-title">My Interests</h2>
+
+        <p class="description">
+            These are some of the things that make my world exciting!
+        </p>
+
+        <div class="interests">
+
+            <div class="interest-card">
+                <h3>💻 Coding</h3>
+                <p>I enjoy creating websites and learning technology.</p>
+            </div>
+
+            <div class="interest-card">
+                <h3>♟️ Chess</h3>
+                <p>I love thinking strategically and solving problems.</p>
+            </div>
+
+            <div class="interest-card">
+                <h3>⚽ Sports</h3>
+                <p>I enjoy being active and challenging myself.</p>
+            </div>
+
+            <div class="interest-card">
+                <h3>📚 Learning</h3>
+                <p>I enjoy discovering new ideas and gaining knowledge.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY SKILLS -->
+
+    <section class="skills">
+
+        <h2 class="section-title">My Skills</h2>
+
+        <p class="description">
+            Every day is an opportunity to become better.
+            These are skills I am developing.
+        </p>
+
+        <div class="skill">
+            <p>HTML</p>
+            <div class="bar">
+                <div class="progress" style="width: 70%;"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>Creative Thinking</p>
+            <div class="bar">
+                <div class="progress" style="width: 80%;"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>Problem Solving</p>
+            <div class="bar">
+                <div class="progress" style="width: 75%;"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <p>Chess</p>
+            <div class="bar">
+                <div class="progress" style="width: 65%;"></div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- MY GALLERY: EXACTLY FOUR PICTURES -->
+
+    <section id="gallery">
+
+        <h2 class="section-title">My Gallery</h2>
+
+        <p class="description">
+            A collection of beautiful moments, places
+            and things that inspire me.
+        </p>
+
+        <div class="gallery">
+
+            <figure><img src="images\images (1).jfif" alt="Beautiful landscape"><figcaption>great great-ocean-road-174028267-1494616481</figcaption></figure>
+              <figure><img src="images/beautifull nature" alt="">  <figcaption>Beautiful Nature</figcaption></figure>
+        
+
+            <figure>
+                <img src="images/picture2.jpg" alt="Technology and computers">
+                <figcaption>Technology</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/picture3.jpg" alt="Luxury car">
+                <figcaption>Dream Machines</figcaption>
+            </figure>
+
+            <figure>
+                <img src="images/picture4.jpg" alt="Beautiful city">
+                <figcaption>Places of Inspiration</figcaption>
+            </figure>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT -->
+
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Thanks for Visiting!</h2>
+
+        <p class="description">
+            Thank you for exploring my little corner of the internet.
+            Remember, great things start with small steps.
+            Keep learning, keep dreaming and never give up!
+        </p>
+
+        <a href="#home">Back to Top ↑</a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 <span>Geoffrey's World</span>.
+            Built with creativity and HTML & CSS.
+        </p>
+
+    </footer>
+
+</body>
+</html>
